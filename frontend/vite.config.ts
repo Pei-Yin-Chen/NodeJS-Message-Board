@@ -5,8 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   test: {
-    // store 為純邏輯測試，不需要 DOM 環境
-    environment: 'node',
+    // 元件測試需要 DOM；store 的 axios 實例也會讀取 window.location
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
     // 每個測試前重設 mock（呼叫紀錄與實作），避免互相污染
     mockReset: true,
   },
